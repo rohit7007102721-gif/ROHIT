@@ -62,7 +62,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .pin img{width:100%}
 .pin.a{left:-6%;bottom:-4%;width:52%;border:0;border-radius:0;box-shadow:none;overflow:visible}
 .pin.a img{filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
-.pin.b{right:0;top:5%;width:36%;transform:rotate(5deg)}
+.pin.b{right:-4%;top:6%;width:44%;transform:rotate(4deg)}
 .makes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .makes span{font-size:14px;padding:6px 14px;border-radius:999px;background:var(--panel);color:var(--mint)}
 
@@ -76,8 +76,26 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .book figcaption{padding-top:10px;font-size:15px;font-weight:600;line-height:1.35}
 .book figcaption span{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
 
+/* campaign */
+.campaign{background:var(--bg2)}
+.campaign .lede{color:var(--muted);margin-top:12px;max-width:44em;font-size:17px}
+.stages{display:grid;gap:clamp(28px,4vw,44px);margin-top:clamp(28px,4vw,44px)}
+.stage{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:clamp(14px,3vw,40px);align-items:start;padding-top:20px;border-top:1px solid var(--line)}
+.stage h3{font-size:22px}
+.stage p{color:var(--muted);font-size:15px;margin-top:8px}
+.row{display:flex;gap:12px;align-items:flex-start}
+.row+.row{margin-top:12px}
+.row figure{margin:0;min-width:0;cursor:zoom-in}
+.row .ph{border-radius:10px;overflow:hidden;background:var(--panel)}
+.row .ph.t{background:radial-gradient(ellipse at 50% 58%,#1d4542 0%,var(--panel) 62%);padding:5% 4% 1%}
+.row img{width:100%;height:auto;transition:transform .35s ease}
+.row figure:hover img{transform:scale(1.02)}
+.row figcaption{font-size:13px;color:var(--muted);padding-top:6px;line-height:1.4}
+.more{margin-top:clamp(40px,5vw,64px)}
+.more h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:16px}
+
 /* work */
-.work{background:var(--bg2)}
+.work{background:var(--bg)}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin-bottom:28px}
 .head p{color:var(--muted);max-width:34em;margin-top:10px}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
@@ -111,7 +129,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .slides figcaption{font-size:14px;color:var(--muted);padding-top:8px}
 
 /* about */
-.about{background:var(--bg2)}
+.about{background:var(--bg)}
+.case{background:var(--bg2)}
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
 .about .say{font-size:clamp(19px,1.8vw,22px);line-height:1.55;margin-top:20px}
 .about .say+.say{color:var(--muted);font-size:17px;margin-top:14px}
@@ -158,6 +177,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
  .portrait{height:420px;max-width:440px;width:100%;margin:36px auto 40px}
  .slides{grid-template-columns:repeat(2,minmax(0,1fr))}
  .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stage{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
  .nav nav a.hide-s{display:none}
@@ -169,12 +189,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
  .item{margin-bottom:12px}
  .item figcaption{font-size:12.5px;flex-direction:column;gap:4px}
  .shelf{gap:10px}
+ .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .row+.row{margin-top:10px}
  .book figcaption{font-size:14px}
  .slides{grid-template-columns:minmax(0,1fr)}
  .spec div{grid-template-columns:minmax(0,1fr);gap:2px}
  .lines li{grid-template-columns:minmax(0,1fr);gap:0}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.item img,.book img{transition:none}.item:hover img,.book:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.item img,.book img,.row img{transition:none}.item:hover img,.book:hover img,.row figure:hover img{transform:none}}
 </style>
 
 <header class="nav">
@@ -182,6 +204,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <a class="mark" href="#top">Prince Yadav<span>.</span></a>
   <nav aria-label="Sections">
    <a href="#books">Books</a>
+   <a class="hide-s" href="#campaign">Campaign</a>
    <a href="#work">Work</a>
    <a class="hide-s" href="#branding">Branding</a>
    <a class="hide-s" href="#about">About</a>
@@ -198,7 +221,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
    <p class="role">Graphic designer <b>&amp;</b> AI video editor in Delhi</p>
   </div>
   <div class="h-body">
-   <p class="intro">I design exam-prep book covers, social media posts, YouTube thumbnails, brand identities and print that people stop scrolling for. Two years in, now designing at Selection Way Publication.</p>
+   <p class="intro">I design exam-prep book covers and the campaigns that launch them: banners, standees, Flipkart ads and AI-made social posts. I also make thumbnails, brand identities and print. Two years in, now at Selection Way Publication.</p>
    <div class="ctas">
     <a class="btn solid" href="https://wa.me/919519900905"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp me</a>
     <a class="btn ghost" href="#work">See my work</a>
@@ -212,7 +235,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <div class="portrait" aria-label="Portrait of Prince Yadav with two of his designs">
    <div class="pill"><img src="img/me.jpg" width="544" height="1100" alt="Prince Yadav"></div>
    <div class="pin a"><img src="img/b-railway-vigyan.webp" width="1000" height="914" alt="Railway Samanya Vigyan book cover designed by Prince"></div>
-   <div class="pin b"><img src="img/s-coffee.jpg" width="900" height="894" alt="Coffee ad designed by Prince"></div>
+   <div class="pin b"><img src="img/km-billboard.webp" width="1400" height="1050" alt="King Maker billboard ad designed by Prince"></div>
   </div>
  </div>
 </section>
@@ -229,12 +252,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
  </div>
 </section>
 
+<section class="band campaign" id="campaign">
+ <div class="wrap">
+  <h2>SSC Maths King Maker: one book, a full launch</h2>
+  <p class="lede">I designed the Hindi and English covers, then the 12 pieces that sold them: launch banner, shop standee, feature explainers, Flipkart ads, AI-made scenes and festival posts. Tap any piece to see it large.</p>
+  <div class="stages" id="stages"></div>
+  <div class="more">
+   <h3>More launches and course banners</h3>
+   <div id="moreAds"></div>
+  </div>
+ </div>
+</section>
+
 <section class="band work" id="work">
  <div class="wrap">
   <div class="head">
    <div>
-    <h2>Selected work</h2>
-    <p>Posts, thumbnails, flyers, standees and packaging from the last two years. Tap any piece to see it large.</p>
+    <h2>Earlier work</h2>
+    <p>Posts, thumbnails, flyers, standees and packaging from my earlier portfolio. Tap any piece to see it large.</p>
    </div>
    <div class="filters" id="filters" role="group" aria-label="Filter work"></div>
   </div>
@@ -276,7 +311,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <div>
    <p class="label">Experience</p>
    <ul class="tl">
-    <li><h3>Graphic Designer, Selection Way Publication</h3><span class="when">Now, 1 year</span><p class="what">Covers and spines for SSC, Railway and Hindi exam-prep books, in Hindi and English editions.</p></li>
+    <li><h3>Graphic Designer, Selection Way Publication</h3><span class="when">Now, 1 year</span><p class="what">Covers and spines for SSC, Railway and Hindi exam-prep books in Hindi and English, plus their launch banners, standees, Flipkart ads, AI-made social posts and course banners for the Selection Way app.</p></li>
     <li><h3>Junior Graphic Designer, Proctor Company</h3><span class="when">2025</span><p class="what">Corporate gift concepts and product mockups, social media posts, YouTube and Instagram thumbnails, banners, flyers and ads for online and offline campaigns.</p></li>
    </ul>
    <p class="label">Education</p>
@@ -376,6 +411,21 @@ const B=[
  ["b-error-pro","Error Pro","English grammar practice"]
 ];
 document.getElementById("shelf").innerHTML=B.map((b,i)=>`<figure class="book" data-book="${i}" tabindex="0" role="button" aria-label="Open ${esc(b[1])}"><div class="ph"><img src="img/${b[0]}.webp" width="1000" height="914" loading="lazy" alt="${esc(b[1])} book cover"></div><figcaption>${esc(b[1])}<span>${esc(b[2])}</span></figcaption></figure>`).join("");
+const ST=[
+ ["Cover","Hindi and English editions share the crown lettering, red frame and author photo, so they read as one series.",[[["b-kingmaker","English edition cover",1000,914,1],["b-kingmaker-hi","Hindi edition cover",1000,914,1]]]],
+ ["Launch","A launch banner, and a shop standee with MRP, special price and the Flipkart badge.",[[["km-launch","Launch banner",1400,1120],["km-standee","Shop standee",1400,1050]]]],
+ ["Explain","Posts that show what is inside the book, and how to scan the QR code under each question for a video solution.",[[["km-different","What makes this book different",1400,1120],["km-qr","How to use the QR codes",1400,1120]]]],
+ ["Sell","Flipkart ads in three moods: dark and premium, clean and white, and a billboard scene.",[[["km-master","Hindi and English editions ad",1100,1100],["km-starts","Smart features ad",1100,1100]],[["km-flipkart","Available on Flipkart",1400,1004],["km-billboard","Billboard scene",1400,1050]]]],
+ ["Stay in the feed","AI-made scenes and festival greetings that kept the book on students' screens after launch.",[[["km-spider1","AI-made superhero scene",1100,1100],["km-spider2","AI-made city scene",1100,1100]],[["km-republic","Republic Day post",1100,1100],["km-aug15","Independence Day post",1100,1100]]]]
+];
+const MA=[
+ [["sw-mains-banner","SSC Mains Maths offer banner",1400,875],["sw-mains-post","SSC Mains Maths post",1100,1100],["sw-pocket-bbd","Maths Formula Pocket Book, Big Billion Days",1100,1100]],
+ [["sw-maths-special","Maths Special recorded batch",1400,889],["sw-railway-foundation","Railway Foundation batch",1400,890],["sw-computer-sultan","Computer Sultan launch post",1100,1100]]
+];
+const CL=[];
+const fig=it=>{const i=CL.push({f:it[0],t:it[1],x:"webp"})-1;return `<figure style="flex:${(it[2]/it[3]).toFixed(3)} 1 0" data-camp="${i}" tabindex="0" role="button" aria-label="Open ${esc(it[1])}"><div class="ph${it[4]?" t":""}"><img src="img/${it[0]}.webp" width="${it[2]}" height="${it[3]}" loading="lazy" alt="${esc(it[1])}"></div><figcaption>${esc(it[1])}</figcaption></figure>`};
+document.getElementById("stages").innerHTML=ST.map(s=>`<div class="stage"><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div><div>${s[2].map(r=>`<div class="row">${r.map(fig).join("")}</div>`).join("")}</div></div>`).join("");
+document.getElementById("moreAds").innerHTML=MA.map(r=>`<div class="row">${r.map(fig).join("")}</div>`).join("");
 const F=[["all","All"],["social","Social media"],["thumb","Thumbnails"],["print","Print & packaging"]];
 const grid=document.getElementById("grid"),fil=document.getElementById("filters"),slides=document.getElementById("slides");
 let cur="all",list=[],idx=0;
@@ -397,12 +447,13 @@ function step(d){idx=(idx+d+list.length)%list.length;show()}
 function act(e){
  const g=e.target.closest(".item");if(g){open(shown().map(w=>({f:w[0],t:w[2],c:w[5]})),+g.dataset.i,g);return}
  const s=e.target.closest("[data-case]");if(s){open(C.map(c=>({f:c[0],t:c[1]})),+s.dataset.case,s);return}
+ const m=e.target.closest("[data-camp]");if(m){open(CL,+m.dataset.camp,m);return}
  const k=e.target.closest("[data-book]");if(k){open(B.map(b=>({f:b[0],t:b[1],x:"webp"})),+k.dataset.book,k)}
 }
 document.addEventListener("click",e=>{if(lb.hidden)act(e)});
 document.addEventListener("keydown",e=>{
  if(!lb.hidden){if(e.key==="Escape")close();else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1);return}
- if((e.key==="Enter"||e.key===" ")&&e.target.matches(".item,[data-case],[data-book]")){e.preventDefault();act(e)}
+ if((e.key==="Enter"||e.key===" ")&&e.target.matches(".item,[data-case],[data-book],[data-camp]")){e.preventDefault();act(e)}
 });
 document.getElementById("lbClose").onclick=close;
 document.getElementById("lbPrev").onclick=()=>step(-1);
