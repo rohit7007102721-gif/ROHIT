@@ -92,7 +92,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .row figure:hover img{transform:scale(1.02)}
 .row figcaption{font-size:13px;color:var(--muted);padding-top:6px;line-height:1.4}
 .more{margin-top:clamp(40px,5vw,64px)}
-.more h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:16px}
+.more>h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:0}
 
 /* work */
 .work{background:var(--bg)}
@@ -191,6 +191,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
  .shelf{gap:10px}
  .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .row+.row{margin-top:10px}
+ .row.n1{grid-template-columns:minmax(0,1fr)}
+ .row.n3>figure:last-child{grid-column:1/-1}
  .book figcaption{font-size:14px}
  .slides{grid-template-columns:minmax(0,1fr)}
  .spec div{grid-template-columns:minmax(0,1fr);gap:2px}
@@ -259,7 +261,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <div class="stages" id="stages"></div>
   <div class="more">
    <h3>More launches and course banners</h3>
-   <div id="moreAds"></div>
+   <div class="stages" id="moreAds"></div>
   </div>
  </div>
 </section>
@@ -311,7 +313,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <div>
    <p class="label">Experience</p>
    <ul class="tl">
-    <li><h3>Graphic Designer, Selection Way Publication</h3><span class="when">Now, 1 year</span><p class="what">Covers and spines for SSC, Railway and Hindi exam-prep books in Hindi and English, plus their launch banners, standees, Flipkart ads, AI-made social posts and course banners for the Selection Way app.</p></li>
+    <li><h3>Graphic Designer, Selection Way Publication</h3><span class="when">Now, 1 year</span><p class="what">Covers and spines for SSC, Railway and Hindi exam-prep books in Hindi and English, plus their launch banners, standees, Flipkart ads and AI-made social posts. Also batch and course banners for the Selection Way app, from Maths to Hindi and Sanskrit.</p></li>
     <li><h3>Junior Graphic Designer, Proctor Company</h3><span class="when">2025</span><p class="what">Corporate gift concepts and product mockups, social media posts, YouTube and Instagram thumbnails, banners, flyers and ads for online and offline campaigns.</p></li>
    </ul>
    <p class="label">Education</p>
@@ -419,13 +421,15 @@ const ST=[
  ["Stay in the feed","AI-made scenes and festival greetings that kept the book on students' screens after launch.",[[["km-spider1","AI-made superhero scene",1100,1100],["km-spider2","AI-made city scene",1100,1100]],[["km-republic","Republic Day post",1100,1100],["km-aug15","Independence Day post",1100,1100]]]]
 ];
 const MA=[
- [["sw-mains-banner","SSC Mains Maths offer banner",1400,875],["sw-mains-post","SSC Mains Maths post",1100,1100],["sw-pocket-bbd","Maths Formula Pocket Book, Big Billion Days",1100,1100]],
- [["sw-maths-special","Maths Special recorded batch",1400,889],["sw-railway-foundation","Railway Foundation batch",1400,890],["sw-computer-sultan","Computer Sultan launch post",1100,1100]]
+ ["Pariksha Guru Samanya Hindi","A wide website banner and a Flipkart offer ad for Arun Sir's Hindi grammar book, built from the same cover.",[[["pg-web-banner","Website banner",2000,494]],[["pg-flipkart","Flipkart offer ad",1400,841]]]],
+ ["Teacher batches","One Hindi teacher batch in every size it needed: portrait for WhatsApp and stories, landscape for the app, and a colour for each subject and offer.",[[["ab-hindi-portrait","Hindi teacher batch, portrait",777,1100],["ab-sanskrit-portrait","Sanskrit teacher batch, portrait",777,1100],["ab-hindi-blue","Hindi teacher batch, landscape",1400,1005]],[["ab-hindi-green","Hindi teacher batch, ₹499 offer",1400,1005],["ab-hindi-special","Hindi Special Batch, monthly intake",1400,1004]]]],
+ ["Maths books and courses","Offer banners, Flipkart sale posts and course banners for the Selection Way app.",[[["sw-mains-banner","SSC Mains Maths offer banner",1400,875],["sw-mains-post","SSC Mains Maths post",1100,1100],["sw-pocket-bbd","Maths Formula Pocket Book, Big Billion Days",1100,1100]],[["sw-maths-special","Maths Special recorded batch",1400,889],["sw-railway-foundation","Railway Foundation batch",1400,890],["sw-computer-sultan","Computer Sultan launch post",1100,1100]]]]
 ];
 const CL=[];
 const fig=it=>{const i=CL.push({f:it[0],t:it[1],x:"webp"})-1;return `<figure style="flex:${(it[2]/it[3]).toFixed(3)} 1 0" data-camp="${i}" tabindex="0" role="button" aria-label="Open ${esc(it[1])}"><div class="ph${it[4]?" t":""}"><img src="img/${it[0]}.webp" width="${it[2]}" height="${it[3]}" loading="lazy" alt="${esc(it[1])}"></div><figcaption>${esc(it[1])}</figcaption></figure>`};
-document.getElementById("stages").innerHTML=ST.map(s=>`<div class="stage"><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div><div>${s[2].map(r=>`<div class="row">${r.map(fig).join("")}</div>`).join("")}</div></div>`).join("");
-document.getElementById("moreAds").innerHTML=MA.map(r=>`<div class="row">${r.map(fig).join("")}</div>`).join("");
+const stage=s=>`<div class="stage"><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div><div>${s[2].map(r=>`<div class="row n${r.length}">${r.map(fig).join("")}</div>`).join("")}</div></div>`;
+document.getElementById("stages").innerHTML=ST.map(stage).join("");
+document.getElementById("moreAds").innerHTML=MA.map(stage).join("");
 const F=[["all","All"],["social","Social media"],["thumb","Thumbnails"],["print","Print & packaging"]];
 const grid=document.getElementById("grid"),fil=document.getElementById("filters"),slides=document.getElementById("slides");
 let cur="all",list=[],idx=0;
