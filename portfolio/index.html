@@ -1,0 +1,415 @@
+<title>Prince Yadav Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Prince Yadav, graphic designer and AI video editor in Delhi: social media posts, YouTube thumbnails, brand identity and print.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a designer's own site, confident but tidy so the work leads
+   IDEA his printed portfolio deck brought to the web: deep green-black pages, mint type, pill-shaped photo frame, five thin vertical lines
+   PICTURE hero pill portrait crossed by the five lines, two real pieces of his work pinned over its edges; then the work wall itself
+   COLOUR ground #0b1f20 (from his slides), mint #dbeedc ink, sage #6d8175 surfaces, yellow #f3d23a accent (his "Design" script colour)
+   TYPE Poppins 800 display + Poppins 400 text (the face of his deck)
+   LAYOUT laptop: name and intro left, portrait column right, gallery in 3 masonry columns; phone: name, portrait, buttons, 2-column gallery */
+:root{color-scheme:dark;--bg:#0b1f20;--bg2:#0f2829;--panel:#12302f;--ink:#eef6ef;--mint:#dbeedc;--muted:#a9c0b2;--sage:#6d8175;--line:rgba(219,238,220,.16);--accent:#f3d23a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--mint);transition:background .2s,color .2s}
+.btn.solid{background:var(--mint);color:var(--bg)}
+.btn.solid:hover{background:#fff}
+.btn.ghost:hover{background:rgba(219,238,220,.1)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,31,32,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+.mark span{color:var(--accent)}
+.nav nav{display:flex;gap:clamp(12px,2.4vw,28px);align-items:center;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"top pic" "body pic";column-gap:clamp(24px,4vw,64px);align-content:center;align-items:center}
+.h-top{grid-area:top;align-self:end}
+.h-body{grid-area:body;align-self:start}
+.portrait{grid-area:pic}
+.name{font-size:clamp(60px,9.4vw,132px);line-height:.92;text-transform:uppercase;color:var(--mint)}
+.role{margin-top:18px;font-size:clamp(19px,2vw,24px);font-weight:500}
+.role b{color:var(--accent);font-weight:600}
+.intro{margin-top:16px;max-width:34em;color:var(--muted);font-size:17px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--muted)}
+.facts dd{margin:2px 0 0;font-weight:600;font-size:15px;line-height:1.4}
+.portrait{position:relative;height:clamp(420px,62vh,600px)}
+.portrait::before{content:"";position:absolute;left:50%;top:-12%;bottom:-12%;width:74px;transform:translateX(-50%);background:repeating-linear-gradient(90deg,var(--mint) 0 2px,transparent 2px 18px)}
+.pill{position:absolute;left:50%;top:0;height:100%;aspect-ratio:544/1100;transform:translateX(-50%);border-radius:999px;overflow:hidden;background:var(--panel);box-shadow:0 0 0 10px var(--bg)}
+.pill img{width:100%;height:100%;object-fit:cover}
+.pin{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);border:3px solid var(--bg)}
+.pin img{width:100%}
+.pin.a{left:-6%;bottom:-4%;width:52%;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.pin.a img{filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.pin.b{right:0;top:5%;width:36%;transform:rotate(5deg)}
+.makes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.makes span{font-size:14px;padding:6px 14px;border-radius:999px;background:var(--panel);color:var(--mint)}
+
+/* books */
+.books .head{margin-bottom:8px}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.book{margin:0;cursor:zoom-in}
+.book .ph{position:relative;border-radius:16px;background:radial-gradient(ellipse at 50% 58%,#1d4542 0%,var(--panel) 62%);aspect-ratio:1000/914;overflow:hidden}
+.book img{width:100%;height:100%;object-fit:contain;padding:7% 5% 2%;transition:transform .35s ease}
+.book:hover img{transform:translateY(-6px)}
+.book figcaption{padding-top:10px;font-size:15px;font-weight:600;line-height:1.35}
+.book figcaption span{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+
+/* work */
+.work{background:var(--bg2)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin-bottom:28px}
+.head p{color:var(--muted);max-width:34em;margin-top:10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.filters button:hover{border-color:var(--mint)}
+.filters button[aria-pressed=true]{background:var(--mint);color:var(--bg);border-color:var(--mint)}
+.filters button small{font-size:12px;opacity:.7;margin-left:4px}
+.grid{columns:3 260px;column-gap:18px}
+.item{break-inside:avoid;margin:0 0 18px;cursor:zoom-in}
+.item .ph{border-radius:14px;overflow:hidden;background:var(--panel)}
+.item img{width:100%;transition:transform .35s ease}
+.item:hover img{transform:scale(1.03)}
+.item figcaption{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:14px;padding:8px 2px 0;color:var(--muted)}
+.tag{font-size:12px;font-weight:600;color:var(--bg);background:var(--accent);padding:1px 8px;border-radius:999px;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.note .tag{margin-right:6px}
+
+/* case study */
+.case .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.case .lede{color:var(--muted);margin-top:16px;font-size:17px}
+.spec{display:grid;gap:18px;margin-top:28px}
+.spec div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.spec dt{color:var(--muted)}
+.spec dd{margin:0}
+.sw{display:inline-flex;align-items:center;gap:8px;margin-right:14px;white-space:nowrap}
+.sw i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+.hero-shot{border-radius:22px;overflow:hidden;cursor:zoom-in}
+.slides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
+.slides figure{margin:0;cursor:zoom-in}
+.slides .ph{border-radius:12px;overflow:hidden}
+.slides figcaption{font-size:14px;color:var(--muted);padding-top:8px}
+
+/* about */
+.about{background:var(--bg2)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.about .say{font-size:clamp(19px,1.8vw,22px);line-height:1.55;margin-top:20px}
+.about .say+.say{color:var(--muted);font-size:17px;margin-top:14px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl li:first-child{border-top:1px solid var(--line)}
+.tl .when{color:var(--accent);font-weight:600;font-size:14px;white-space:nowrap}
+.tl .what{grid-column:1/-1;color:var(--muted);font-size:15px}
+.label{font-size:14px;font-weight:600;color:var(--muted);margin:30px 0 10px}
+.label:first-child{margin-top:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools span{font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line)}
+
+/* contact */
+.contact{background:var(--mint);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.contact h2{font-size:clamp(36px,5.6vw,72px)}
+.contact .btn{border-color:var(--bg)}
+.contact .btn.solid{background:var(--bg);color:var(--mint)}
+.contact .btn.solid:hover{background:#000}
+.contact .btn.ghost:hover{background:rgba(11,31,32,.08)}
+.lines{list-style:none;margin:0;padding:0;font-size:17px}
+.lines li{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid rgba(11,31,32,.2)}
+.lines span{color:#40584b}
+.lines b{font-weight:600;overflow-wrap:anywhere}
+footer{background:var(--bg);color:var(--muted);font-size:14px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* lightbox */
+.lb[hidden]{display:none}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(4,12,12,.95);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+.lb .stage{display:grid;place-items:center;min-height:0;padding:10px 0}
+.lb .stage img{max-width:min(100%,1400px);max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px}
+.lb .cap{text-align:center;font-weight:500}
+.lb .nav2{display:flex;justify-content:center;gap:12px;margin-top:10px}
+.ibtn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.ibtn:hover{border-color:var(--mint)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "pic" "body"}
+ .case .top,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .portrait{height:420px;max-width:440px;width:100%;margin:36px auto 40px}
+ .slides{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .nav nav a.hide-s{display:none}
+ .name{font-size:clamp(52px,17vw,76px)}
+ .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .facts div:last-child{grid-column:1/-1}
+ .portrait{height:320px;margin:28px auto 34px}
+ .grid{columns:2;column-gap:10px}
+ .item{margin-bottom:12px}
+ .item figcaption{font-size:12.5px;flex-direction:column;gap:4px}
+ .shelf{gap:10px}
+ .book figcaption{font-size:14px}
+ .slides{grid-template-columns:minmax(0,1fr)}
+ .spec div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .lines li{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.item img,.book img{transition:none}.item:hover img,.book:hover img{transform:none}}
+</style>
+
+<header class="nav">
+ <div class="wrap">
+  <a class="mark" href="#top">Prince Yadav<span>.</span></a>
+  <nav aria-label="Sections">
+   <a href="#books">Books</a>
+   <a href="#work">Work</a>
+   <a class="hide-s" href="#branding">Branding</a>
+   <a class="hide-s" href="#about">About</a>
+   <a class="btn solid" href="https://wa.me/919519900905">Hire me</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+ <div class="wrap">
+  <div class="h-top">
+   <h1 class="name">Prince<br>Yadav</h1>
+   <p class="role">Graphic designer <b>&amp;</b> AI video editor in Delhi</p>
+  </div>
+  <div class="h-body">
+   <p class="intro">I design exam-prep book covers, social media posts, YouTube thumbnails, brand identities and print that people stop scrolling for. Two years in, now designing at Selection Way Publication.</p>
+   <div class="ctas">
+    <a class="btn solid" href="https://wa.me/919519900905"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp me</a>
+    <a class="btn ghost" href="#work">See my work</a>
+   </div>
+   <dl class="facts">
+    <div><dt>Experience</dt><dd>2 years</dd></div>
+    <div><dt>Now at</dt><dd>Selection Way Publication</dd></div>
+    <div><dt>Based in</dt><dd>Mukundpur, Delhi</dd></div>
+   </dl>
+  </div>
+  <div class="portrait" aria-label="Portrait of Prince Yadav with two of his designs">
+   <div class="pill"><img src="img/me.jpg" width="544" height="1100" alt="Prince Yadav"></div>
+   <div class="pin a"><img src="img/b-railway-vigyan.webp" width="1000" height="914" alt="Railway Samanya Vigyan book cover designed by Prince"></div>
+   <div class="pin b"><img src="img/s-coffee.jpg" width="900" height="894" alt="Coffee ad designed by Prince"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band books" id="books">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h2>Book covers</h2>
+    <p>Covers and spines for exam-prep books I designed at Selection Way Publication, in Hindi and English. Tap a book to see it large.</p>
+   </div>
+  </div>
+  <div class="shelf" id="shelf"></div>
+ </div>
+</section>
+
+<section class="band work" id="work">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h2>Selected work</h2>
+    <p>Posts, thumbnails, flyers, standees and packaging from the last two years. Tap any piece to see it large.</p>
+   </div>
+   <div class="filters" id="filters" role="group" aria-label="Filter work"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note"><span class="tag">Concept</span>Practice ads made for well-known brands to show style. Not made for or approved by those brands.</p>
+ </div>
+</section>
+
+<section class="band case" id="branding">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h2>Cafe Driigs Rolls: a café brand, from logo to cup</h2>
+    <p class="lede">A full identity for a coffee and rolls café. One combination-mark logo, two colours and a hand-drawn coffee pattern, carried onto everything a customer sees and touches.</p>
+    <dl class="spec">
+     <div><dt>Logo</dt><dd>Combination mark. The coffee-bean icon stands for freshness and a warm café feel.</dd></div>
+     <div><dt>Colours</dt><dd><span class="sw"><i style="background:#dbeedc"></i>Soft green #DBEEDC</span><span class="sw"><i style="background:#0a1f20"></i>Deep green #0A1F20</span></dd></div>
+     <div><dt>Type</dt><dd>Berlin Sans FB Demi Bold for the name, Brush Script MT Italic for the line "Every sip counts".</dd></div>
+     <div><dt>Made</dt><dd>Wall and hanging signs, cups, paper bag, coffee pouches, menu, offer flyer, event poster, business cards, polo shirts, caps, tote bags.</dd></div>
+    </dl>
+   </div>
+   <div class="hero-shot" data-case="0"><img src="img/c-wall.jpg" width="1400" height="1056" alt="Cafe Driigs Rolls logo as a 3D sign on a wooden slat wall"></div>
+  </div>
+  <div class="slides" id="slides"></div>
+ </div>
+</section>
+
+<section class="band about" id="about">
+ <div class="wrap">
+  <div>
+   <h2>About me</h2>
+   <p class="say">I'm Prince, a graphic designer from Delhi. I like clean layouts, bold type and designs that stay true to the brand they're made for.</p>
+   <p class="say">I studied design at VFX Multimedia School in Mumbai and I'm completing my B.Com alongside work. Today I design at Selection Way Publication, and I also edit AI-made videos.</p>
+   <p class="label">Tools</p>
+   <div class="tools"><span>Adobe Photoshop</span><span>Adobe Illustrator</span><span>Adobe InDesign</span><span>CorelDRAW</span><span>Canva</span></div>
+   <p class="label">Languages</p>
+   <div class="tools"><span>Hindi</span><span>English</span></div>
+  </div>
+  <div>
+   <p class="label">Experience</p>
+   <ul class="tl">
+    <li><h3>Graphic Designer, Selection Way Publication</h3><span class="when">Now, 1 year</span><p class="what">Covers and spines for SSC, Railway and Hindi exam-prep books, in Hindi and English editions.</p></li>
+    <li><h3>Junior Graphic Designer, Proctor Company</h3><span class="when">2025</span><p class="what">Corporate gift concepts and product mockups, social media posts, YouTube and Instagram thumbnails, banners, flyers and ads for online and offline campaigns.</p></li>
+   </ul>
+   <p class="label">Education</p>
+   <ul class="tl">
+    <li><h3>Master of Design, VFX Multimedia School</h3><span class="when">2023–24</span><p class="what">Vasai-Virar, Mumbai</p></li>
+    <li><h3>Bachelor of Commerce</h3><span class="when">Pursuing</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Need a post, thumbnail or brand designed?</h2>
+   <div class="ctas">
+    <a class="btn solid" href="https://wa.me/919519900905">WhatsApp me</a>
+    <a class="btn ghost" href="mailto:jiy827845@gmail.com">Send an email</a>
+   </div>
+  </div>
+  <ul class="lines">
+   <li><span>Phone</span><b>+91 95199 00905</b></li>
+   <li><span>Email</span><b>jiy827845@gmail.com</b></li>
+   <li><span>Location</span><b>Mukundpur, Delhi</b></li>
+  </ul>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Prince Yadav</span><span>Graphic designer &amp; AI video editor</span></div></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Design preview">
+ <div class="bar"><span id="lbCount"></span><button class="ibtn" id="lbClose" aria-label="Close">&times;</button></div>
+ <div class="stage" id="lbStage"><img id="lbImg" alt=""></div>
+ <div><p class="cap" id="lbCap"></p><div class="nav2"><button class="ibtn" id="lbPrev" aria-label="Previous">&#8249;</button><button class="ibtn" id="lbNext" aria-label="Next">&#8250;</button></div></div>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const W=[
+ ["s-coffee","social","Chocolate coffee ad",900,894],
+ ["t-teachers","thumb","Shorts thumbnail: teachers",505,900],
+ ["s-lipton","social","Lipton iced tea ad",900,894,1],
+ ["k-ledbox","print","LED bulb box with dieline",1400,877],
+ ["s-gudipadwa","social","Gudi Padwa greeting",900,894],
+ ["t-college","thumb","Podcast thumbnail: college life",505,900],
+ ["f-elyndor","print","Fashion store flyer",773,1000],
+ ["s-himalaya","social","Himalaya face wash ad",900,894,1],
+ ["n-anniversary","print","Coffee shop anniversary banner",1200,571],
+ ["s-burger","social","Burger offer post",900,900],
+ ["t-paise","thumb","Shorts thumbnail: family story",501,900],
+ ["s-matcha","social","Starbucks matcha ad",894,900,1],
+ ["d-sweets","print","Sweet shop standee",853,1000],
+ ["s-chilli","social","Chilli powder product ad",894,900],
+ ["t-maths","thumb","Course promo: Maths for SSC",509,900],
+ ["s-earbuds","social","Wireless earbuds ad",900,888],
+ ["n-health","print","World Health Day banner",1200,661],
+ ["s-navratri","social","Navratri greeting",900,894],
+ ["t-comfort","thumb","Shorts thumbnail: comfort zone",507,900],
+ ["f-summer","print","Summer sale flyer",770,1000],
+ ["s-bk-50off","social","Burger King offer post",900,900,1],
+ ["s-environment","social","World Environment Day post",900,900],
+ ["t-100","thumb","Shorts thumbnail: ₹100 story",507,900],
+ ["m-interior","print","Interior studio poster",701,1000],
+ ["s-sneakers","social","Sneaker launch post",900,871,1],
+ ["k-wedding","print","Wedding event brochure",1056,1100],
+ ["s-orange","social","Fresh fruit ad",900,882],
+ ["t-jeene","thumb","Shorts thumbnail: life lessons",503,900],
+ ["d-cupcake","print","Bakery roll-up standee",853,1000],
+ ["s-bk-spicy","social","Burger King product post",900,900,1],
+ ["n-opening","print","Café opening banner",1200,608],
+ ["s-landscape","social","Flat landscape illustration",900,900],
+ ["t-youtube","thumb","AI illustration: YouTube creator",507,900],
+ ["d-realestate","print","Real estate roll-up standee",853,1000],
+ ["f-pasta","print","Restaurant flyer",663,1000],
+ ["m-nike","print","Nike poster mockup",1100,823,1],
+ ["n-lv","print","Sneaker banner",1200,670,1],
+ ["m-billboard","print","Billboard mockup",1100,817,1]
+];
+const C=[
+ ["c-wall","Logo as a 3D wall sign",1400,1056],
+ ["c-logo","Logo build: colours, fonts and meaning",1600,900],
+ ["c-applications","Signs, cups and paper bag",1600,900],
+ ["c-packaging","Menu standee, coffee pouches and wrapping paper",1600,900],
+ ["c-menu","Event poster, menu and offer flyer",1600,900],
+ ["c-merch","Staff polo shirts and caps",1600,900],
+ ["c-totes","Tote bags, coffee pouches, business card and app splash",1600,900]
+];
+const B=[
+ ["b-railway-vigyan","Railway Samanya Vigyan","Hindi medium, 2026 edition"],
+ ["b-kingmaker","SSC Maths King Maker","English and Hindi editions"],
+ ["b-railway-adhyayan","Railway Samanya Adhyayan","Hindi medium, 2026 edition"],
+ ["b-pariksha-guru","Pariksha Guru Samanya Hindi","2026 edition"],
+ ["b-railway-ganit","Railway Ganit Sampurna Manthan","Hindi medium"],
+ ["b-maths-formula","Maths Formula Pocket Book","Hindi and English editions"],
+ ["b-railway-vigyan2","Railway Samanya Vigyan: Theory, One Liners, PYQs","Hindi medium"],
+ ["b-error-pro","Error Pro","English grammar practice"]
+];
+document.getElementById("shelf").innerHTML=B.map((b,i)=>`<figure class="book" data-book="${i}" tabindex="0" role="button" aria-label="Open ${esc(b[1])}"><div class="ph"><img src="img/${b[0]}.webp" width="1000" height="914" loading="lazy" alt="${esc(b[1])} book cover"></div><figcaption>${esc(b[1])}<span>${esc(b[2])}</span></figcaption></figure>`).join("");
+const F=[["all","All"],["social","Social media"],["thumb","Thumbnails"],["print","Print & packaging"]];
+const grid=document.getElementById("grid"),fil=document.getElementById("filters"),slides=document.getElementById("slides");
+let cur="all",list=[],idx=0;
+fil.innerHTML=F.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k==="all"}">${l}<small>${k==="all"?W.length:W.filter(w=>w[1]===k).length}</small></button>`).join("");
+function shown(){return W.filter(w=>cur==="all"||w[1]===cur)}
+function render(){
+ grid.innerHTML=shown().map((w,i)=>`<figure class="item" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(w[2])}"><div class="ph"><img src="img/${w[0]}.jpg" width="${w[3]}" height="${w[4]}" loading="lazy" alt="${esc(w[2])}"></div><figcaption><span>${esc(w[2])}</span>${w[5]?'<span class="tag">Concept</span>':""}</figcaption></figure>`).join("");
+}
+fil.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.f;fil.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+render();
+slides.innerHTML=C.slice(1).map((c,i)=>`<figure data-case="${i+1}" tabindex="0" role="button" aria-label="Open ${esc(c[1])}"><div class="ph"><img src="img/${c[0]}.jpg" width="${c[2]}" height="${c[3]}" loading="lazy" alt="${esc(c[1])}"></div><figcaption>${esc(c[1])}</figcaption></figure>`).join("");
+
+const lb=document.getElementById("lb"),img=document.getElementById("lbImg"),cap=document.getElementById("lbCap"),cnt=document.getElementById("lbCount");
+let last=null;
+function show(){const it=list[idx];img.src=`img/${it.f}.${it.x||"jpg"}`;img.alt=it.t;cap.textContent=it.t+(it.c?"  (concept)":"");cnt.textContent=`${idx+1} / ${list.length}`}
+function open(l,i,from){list=l;idx=i;last=from;show();lb.hidden=false;document.body.style.overflow="hidden";document.getElementById("lbClose").focus()}
+function close(){lb.hidden=true;document.body.style.overflow="";if(last)last.focus()}
+function step(d){idx=(idx+d+list.length)%list.length;show()}
+function act(e){
+ const g=e.target.closest(".item");if(g){open(shown().map(w=>({f:w[0],t:w[2],c:w[5]})),+g.dataset.i,g);return}
+ const s=e.target.closest("[data-case]");if(s){open(C.map(c=>({f:c[0],t:c[1]})),+s.dataset.case,s);return}
+ const k=e.target.closest("[data-book]");if(k){open(B.map(b=>({f:b[0],t:b[1],x:"webp"})),+k.dataset.book,k)}
+}
+document.addEventListener("click",e=>{if(lb.hidden)act(e)});
+document.addEventListener("keydown",e=>{
+ if(!lb.hidden){if(e.key==="Escape")close();else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1);return}
+ if((e.key==="Enter"||e.key===" ")&&e.target.matches(".item,[data-case],[data-book]")){e.preventDefault();act(e)}
+});
+document.getElementById("lbClose").onclick=close;
+document.getElementById("lbPrev").onclick=()=>step(-1);
+document.getElementById("lbNext").onclick=()=>step(1);
+document.getElementById("lbStage").addEventListener("click",e=>{if(e.target.id==="lbStage")close()});
+let sx=null;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1);sx=null});
+document.querySelector(".hero-shot").tabIndex=0;
+}
+</script>
