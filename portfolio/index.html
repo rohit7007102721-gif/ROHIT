@@ -6,8 +6,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a designer's own site, confident but tidy so the work leads
-   IDEA his printed portfolio deck brought to the web: deep green-black pages, mint type, pill-shaped photo frame, five thin vertical lines
-   PICTURE hero pill portrait crossed by the five lines, two real pieces of his work pinned over its edges; then the work wall itself
+   IDEA his printed portfolio deck brought to the web, now in 3D: his work literally orbits him, books sit on a curved shelf you can turn
+   PICTURE hero pill portrait with ten real designs orbiting it in 3D (drag to spin); a 3D coverflow bookshelf; cards that tilt toward the pointer
    COLOUR ground #0b1f20 (from his slides), mint #dbeedc ink, sage #6d8175 surfaces, yellow #f3d23a accent (his "Design" script colour)
    TYPE Poppins 800 display + Poppins 400 text (the face of his deck)
    LAYOUT laptop: name and intro left, portrait column right, gallery in 3 masonry columns; phone: name, portrait, buttons, 2-column gallery */
@@ -20,6 +20,7 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{overflow-x:clip}
 h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
 h2{font-size:clamp(32px,4.4vw,52px)}
 h3{font-size:20px;letter-spacing:-.01em}
@@ -54,27 +55,36 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
 .facts dt{font-size:13px;color:var(--muted)}
 .facts dd{margin:2px 0 0;font-weight:600;font-size:15px;line-height:1.4}
-.portrait{position:relative;height:clamp(420px,62vh,600px)}
-.portrait::before{content:"";position:absolute;left:50%;top:-12%;bottom:-12%;width:74px;transform:translateX(-50%);background:repeating-linear-gradient(90deg,var(--mint) 0 2px,transparent 2px 18px)}
-.pill{position:absolute;left:50%;top:0;height:100%;aspect-ratio:544/1100;transform:translateX(-50%);border-radius:999px;overflow:hidden;background:var(--panel);box-shadow:0 0 0 10px var(--bg)}
+.portrait{position:relative;height:clamp(470px,66vh,640px);isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.portrait.drag{cursor:grabbing}
+.pill{position:absolute;left:50%;top:2%;height:80%;aspect-ratio:544/1100;transform:translateX(-50%);border-radius:999px;overflow:hidden;background:var(--panel);box-shadow:0 0 0 8px var(--bg);z-index:5;pointer-events:none}
 .pill img{width:100%;height:100%;object-fit:cover}
-.pin{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);border:3px solid var(--bg)}
-.pin img{width:100%}
-.pin.a{left:-6%;bottom:-4%;width:52%;border:0;border-radius:0;box-shadow:none;overflow:visible}
-.pin.a img{filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
-.pin.b{right:-4%;top:6%;width:44%;transform:rotate(4deg)}
+.opath{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.opath path{fill:none;stroke:var(--mint);stroke-width:1.5;stroke-dasharray:1 8;stroke-linecap:round;opacity:.6}
+#pathBack{z-index:0}
+#pathFront{z-index:6}
+.oc{position:absolute;left:0;top:0;padding:0;border:0;background:none;cursor:pointer;border-radius:10px}
+.oc img{width:100%;height:auto;border-radius:10px;box-shadow:0 14px 28px rgba(0,0,0,.45)}
+.oc.cut img{border-radius:0;box-shadow:none}
+.hint{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:13px;color:var(--muted);pointer-events:none}
 .makes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .makes span{font-size:14px;padding:6px 14px;border-radius:999px;background:var(--panel);color:var(--mint)}
 
 /* books */
-.books .head{margin-bottom:8px}
-.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
-.book{margin:0;cursor:zoom-in}
-.book .ph{position:relative;border-radius:16px;background:radial-gradient(ellipse at 50% 58%,#1d4542 0%,var(--panel) 62%);aspect-ratio:1000/914;overflow:hidden}
-.book img{width:100%;height:100%;object-fit:contain;padding:7% 5% 2%;transition:transform .35s ease}
-.book:hover img{transform:translateY(-6px)}
-.book figcaption{padding-top:10px;font-size:15px;font-weight:600;line-height:1.35}
-.book figcaption span{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.books .head{margin-bottom:0}
+.flow{position:relative;perspective:1300px;perspective-origin:50% 35%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;margin-top:8px;overflow:hidden;padding-bottom:12px}
+.flow.drag{cursor:grabbing}
+.track{position:relative;transform-style:preserve-3d}
+.fb{position:absolute;left:50%;top:0;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 60%;transition:opacity .3s}
+.fb img{width:100%;height:auto;pointer-events:none}
+.floor{position:absolute;left:6%;right:6%;bottom:0;height:70px;background:radial-gradient(50% 50% at 50% 50%,rgba(219,238,220,.13),transparent);pointer-events:none}
+.fcap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;max-width:640px;margin:14px auto 0;text-align:center}
+.fcap b{display:block;font-size:20px;line-height:1.25}
+.fcap span{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.chips button{font:inherit;font-size:13px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.chips button:hover{border-color:var(--mint);color:var(--ink)}
+.chips button[aria-current=true]{background:var(--mint);color:var(--bg);border-color:var(--mint)}
 
 /* campaign */
 .campaign{background:var(--bg2)}
@@ -159,6 +169,14 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 footer{background:var(--bg);color:var(--muted);font-size:14px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
+/* 3D tilt and scroll rise */
+.tilt{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,box-shadow .25s}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.2),transparent 55%);opacity:0;transition:opacity .25s}
+.tilt.on{box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.tilt.on::after{opacity:1}
+@keyframes rise{from{transform:perspective(900px) rotateX(22deg) translateY(28px)}to{transform:none}}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.item,.row figure,.slides figure{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}
+
 /* lightbox */
 .lb[hidden]{display:none}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(4,12,12,.95);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
@@ -174,9 +192,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(max-width:900px){
  .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "pic" "body"}
  .case .top,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
- .portrait{height:420px;max-width:440px;width:100%;margin:36px auto 40px}
+ .portrait{height:460px;max-width:560px;width:100%;margin:20px auto 24px}
  .slides{grid-template-columns:repeat(2,minmax(0,1fr))}
- .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
  .stage{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
@@ -184,21 +201,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
  .name{font-size:clamp(52px,17vw,76px)}
  .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .facts div:last-child{grid-column:1/-1}
- .portrait{height:320px;margin:28px auto 34px}
+ .portrait{height:400px;margin:12px auto 16px}
  .grid{columns:2;column-gap:10px}
  .item{margin-bottom:12px}
  .item figcaption{font-size:12.5px;flex-direction:column;gap:4px}
- .shelf{gap:10px}
  .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .row+.row{margin-top:10px}
  .row.n1{grid-template-columns:minmax(0,1fr)}
  .row.n3>figure:last-child{grid-column:1/-1}
- .book figcaption{font-size:14px}
  .slides{grid-template-columns:minmax(0,1fr)}
  .spec div{grid-template-columns:minmax(0,1fr);gap:2px}
  .lines li{grid-template-columns:minmax(0,1fr);gap:0}
+ .chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+ .chips button{flex:none;white-space:nowrap}
+ .fcap b{font-size:18px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.item img,.book img,.row img{transition:none}.item:hover img,.book:hover img,.row figure:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.item img,.row img,.tilt{transition:none}.item:hover img,.row figure:hover img{transform:none}}
 </style>
 
 <header class="nav">
@@ -234,10 +252,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <div><dt>Based in</dt><dd>Mukundpur, Delhi</dd></div>
    </dl>
   </div>
-  <div class="portrait" aria-label="Portrait of Prince Yadav with two of his designs">
+  <div class="portrait" id="orbit" role="group" aria-label="Prince Yadav with ten of his designs orbiting in 3D">
+   <svg class="opath" id="pathBack" aria-hidden="true"></svg>
    <div class="pill"><img src="img/me.jpg" width="544" height="1100" alt="Prince Yadav"></div>
-   <div class="pin a"><img src="img/b-railway-vigyan.webp" width="1000" height="914" alt="Railway Samanya Vigyan book cover designed by Prince"></div>
-   <div class="pin b"><img src="img/km-billboard.webp" width="1400" height="1050" alt="King Maker billboard ad designed by Prince"></div>
+   <svg class="opath" id="pathFront" aria-hidden="true"></svg>
+   <p class="hint">Drag to spin. Tap a design to open it.</p>
   </div>
  </div>
 </section>
@@ -247,10 +266,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <div class="head">
    <div>
     <h2>Book covers</h2>
-    <p>Covers and spines for exam-prep books I designed at Selection Way Publication, in Hindi and English. Tap a book to see it large.</p>
+    <p>Covers and spines for exam-prep books I designed at Selection Way Publication, in Hindi and English. Drag or swipe the shelf to turn it, and tap the front book to see it large.</p>
    </div>
   </div>
-  <div class="shelf" id="shelf"></div>
+  <div class="flow" id="flow" role="group" aria-roledescription="3D bookshelf" aria-label="Book covers">
+   <div class="track" id="track"></div>
+   <div class="floor" aria-hidden="true"></div>
+  </div>
+  <div class="fcap"><button type="button" class="ibtn" id="fprev" aria-label="Previous book">&#8249;</button><p id="fcap" aria-live="polite"><b></b><span></span></p><button type="button" class="ibtn" id="fnext" aria-label="Next book">&#8250;</button></div>
+  <div class="chips" id="chips" role="group" aria-label="Jump to a book"></div>
  </div>
 </section>
 
@@ -293,7 +317,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
      <div><dt>Made</dt><dd>Wall and hanging signs, cups, paper bag, coffee pouches, menu, offer flyer, event poster, business cards, polo shirts, caps, tote bags.</dd></div>
     </dl>
    </div>
-   <div class="hero-shot" data-case="0"><img src="img/c-wall.jpg" width="1400" height="1056" alt="Cafe Driigs Rolls logo as a 3D sign on a wooden slat wall"></div>
+   <div class="hero-shot tilt" data-case="0"><img src="img/c-wall.jpg" width="1400" height="1056" alt="Cafe Driigs Rolls logo as a 3D sign on a wooden slat wall"></div>
   </div>
   <div class="slides" id="slides"></div>
  </div>
@@ -414,7 +438,6 @@ const B=[
  ["b-railway-vigyan2","Railway Samanya Vigyan: Theory, One Liners, PYQs","Hindi medium"],
  ["b-error-pro","Error Pro","English grammar practice"]
 ];
-document.getElementById("shelf").innerHTML=B.map((b,i)=>`<figure class="book" data-book="${i}" tabindex="0" role="button" aria-label="Open ${esc(b[1])}"><div class="ph"><img src="img/${b[0]}.webp" width="1000" height="914" loading="lazy" alt="${esc(b[1])} book cover"></div><figcaption>${esc(b[1])}<span>${esc(b[2])}</span></figcaption></figure>`).join("");
 const ST=[
  ["Cover","Hindi and English editions share the crown lettering, red frame and author photo, so they read as one series.",[[["b-kingmaker","English edition cover",1000,914,1],["b-kingmaker-hi","Hindi edition cover",1000,914,1]]]],
  ["Launch","A launch banner, and a shop standee with MRP, special price and the Flipkart badge.",[[["km-launch","Launch banner",1400,1120],["km-standee","Shop standee",1400,1050]]]],
@@ -429,7 +452,7 @@ const MA=[
  ["Maths books and courses","Offer banners, Flipkart sale posts and course banners for the Selection Way app.",[[["sw-mains-banner","SSC Mains Maths offer banner",1400,875],["sw-mains-post","SSC Mains Maths post",1100,1100],["sw-pocket-bbd","Maths Formula Pocket Book, Big Billion Days",1100,1100]],[["sw-maths-special","Maths Special recorded batch",1400,889],["sw-railway-foundation","Railway Foundation batch",1400,890],["sw-computer-sultan","Computer Sultan launch post",1100,1100]]]]
 ];
 const CL=[];
-const fig=it=>{const i=CL.push({f:it[0],t:it[1],x:"webp"})-1;return `<figure style="flex:${(it[2]/it[3]).toFixed(3)} 1 0" data-camp="${i}" tabindex="0" role="button" aria-label="Open ${esc(it[1])}"><div class="ph${it[4]?" t":""}"><img src="img/${it[0]}.webp" width="${it[2]}" height="${it[3]}" loading="lazy" alt="${esc(it[1])}"></div><figcaption>${esc(it[1])}</figcaption></figure>`};
+const fig=it=>{const i=CL.push({f:it[0],t:it[1],x:"webp"})-1;return `<figure style="flex:${(it[2]/it[3]).toFixed(3)} 1 0" data-camp="${i}" tabindex="0" role="button" aria-label="Open ${esc(it[1])}"><div class="ph tilt${it[4]?" t":""}"><img src="img/${it[0]}.webp" width="${it[2]}" height="${it[3]}" loading="lazy" alt="${esc(it[1])}"></div><figcaption>${esc(it[1])}</figcaption></figure>`};
 const stage=s=>`<div class="stage"><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div><div>${s[2].map(r=>`<div class="row n${r.length}">${r.map(fig).join("")}</div>`).join("")}</div></div>`;
 document.getElementById("stages").innerHTML=ST.map(stage).join("");
 document.getElementById("moreAds").innerHTML=MA.map(stage).join("");
@@ -439,11 +462,11 @@ let cur="all",list=[],idx=0;
 fil.innerHTML=F.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k==="all"}">${l}<small>${k==="all"?W.length:W.filter(w=>w[1]===k).length}</small></button>`).join("");
 function shown(){return W.filter(w=>cur==="all"||w[1]===cur)}
 function render(){
- grid.innerHTML=shown().map((w,i)=>`<figure class="item" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(w[2])}"><div class="ph"><img src="img/${w[0]}.jpg" width="${w[3]}" height="${w[4]}" loading="lazy" alt="${esc(w[2])}"></div><figcaption><span>${esc(w[2])}</span>${w[5]?'<span class="tag">Concept</span>':""}</figcaption></figure>`).join("");
+ grid.innerHTML=shown().map((w,i)=>`<figure class="item" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(w[2])}"><div class="ph tilt"><img src="img/${w[0]}.jpg" width="${w[3]}" height="${w[4]}" loading="lazy" alt="${esc(w[2])}"></div><figcaption><span>${esc(w[2])}</span>${w[5]?'<span class="tag">Concept</span>':""}</figcaption></figure>`).join("");
 }
 fil.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.f;fil.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
 render();
-slides.innerHTML=C.slice(1).map((c,i)=>`<figure data-case="${i+1}" tabindex="0" role="button" aria-label="Open ${esc(c[1])}"><div class="ph"><img src="img/${c[0]}.jpg" width="${c[2]}" height="${c[3]}" loading="lazy" alt="${esc(c[1])}"></div><figcaption>${esc(c[1])}</figcaption></figure>`).join("");
+slides.innerHTML=C.slice(1).map((c,i)=>`<figure data-case="${i+1}" tabindex="0" role="button" aria-label="Open ${esc(c[1])}"><div class="ph tilt"><img src="img/${c[0]}.jpg" width="${c[2]}" height="${c[3]}" loading="lazy" alt="${esc(c[1])}"></div><figcaption>${esc(c[1])}</figcaption></figure>`).join("");
 
 const lb=document.getElementById("lb"),img=document.getElementById("lbImg"),cap=document.getElementById("lbCap"),cnt=document.getElementById("lbCount");
 let last=null;
@@ -454,13 +477,12 @@ function step(d){idx=(idx+d+list.length)%list.length;show()}
 function act(e){
  const g=e.target.closest(".item");if(g){open(shown().map(w=>({f:w[0],t:w[2],c:w[5]})),+g.dataset.i,g);return}
  const s=e.target.closest("[data-case]");if(s){open(C.map(c=>({f:c[0],t:c[1]})),+s.dataset.case,s);return}
- const m=e.target.closest("[data-camp]");if(m){open(CL,+m.dataset.camp,m);return}
- const k=e.target.closest("[data-book]");if(k){open(B.map(b=>({f:b[0],t:b[1],x:"webp"})),+k.dataset.book,k)}
+ const m=e.target.closest("[data-camp]");if(m)open(CL,+m.dataset.camp,m)
 }
 document.addEventListener("click",e=>{if(lb.hidden)act(e)});
 document.addEventListener("keydown",e=>{
  if(!lb.hidden){if(e.key==="Escape")close();else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1);return}
- if((e.key==="Enter"||e.key===" ")&&e.target.matches(".item,[data-case],[data-book],[data-camp]")){e.preventDefault();act(e)}
+ if((e.key==="Enter"||e.key===" ")&&e.target.matches(".item,[data-case],[data-camp]")){e.preventDefault();act(e)}
 });
 document.getElementById("lbClose").onclick=close;
 document.getElementById("lbPrev").onclick=()=>step(-1);
@@ -469,5 +491,57 @@ document.getElementById("lbStage").addEventListener("click",e=>{if(e.target.id==
 let sx=null;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
 lb.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1);sx=null});
 document.querySelector(".hero-shot").tabIndex=0;
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+
+/* hero orbit: designs circle the portrait in 3D */
+const OR=[["km-billboard","King Maker billboard ad",1400,1050,"webp"],["b-kingmaker","SSC Maths King Maker cover",1000,914,"webp",1],["t-teachers","Shorts thumbnail: teachers",505,900,"jpg"],["km-launch","King Maker launch banner",1400,1120,"webp"],["c-wall","Cafe Driigs Rolls wall sign",1400,1056,"jpg"],["yt-cgl-arithmetic","SSC CGL arithmetic thumbnail",1400,788,"webp"],["ab-hindi-portrait","Hindi teacher batch poster",777,1100,"webp"],["km-spider1","AI-made superhero scene",1100,1100,"webp"],["b-railway-vigyan","Railway Samanya Vigyan cover",1000,914,"webp",1],["s-coffee","Chocolate coffee ad",900,894,"jpg"]];
+const orb=document.getElementById("orbit"),pb=document.getElementById("pathBack"),pf=document.getElementById("pathFront");
+orb.insertAdjacentHTML("beforeend",OR.map((o,i)=>`<button type="button" class="oc${o[5]?" cut":""}" data-orb="${i}" aria-label="Open ${esc(o[1])}"><img src="img/o-${o[0]}.webp" width="${o[2]}" height="${o[3]}" alt="" draggable="false"></button>`).join(""));
+const oc=[...orb.querySelectorAll(".oc")],ON=oc.length,TL=.3,PV=1000;
+let ow=0,oh=0,OR_R=0,ocy=0,ang=.3,vel=0,odrag=false,olx=0,olt=0,omoved=0,orun=false,oraf=0;
+const pj=th=>{const x=OR_R*Math.sin(th),zr=OR_R*Math.cos(th),z=zr*Math.cos(TL),s=PV/(PV-z);return{x:ow/2+x*s,y:ocy+zr*Math.sin(TL)*s,s,z}};
+function oplace(){oc.forEach((c,i)=>{const th=ang+i*2*Math.PI/ON,p=pj(th),f=p.z/OR_R;c.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) translate(-50%,-50%) scale(${p.s.toFixed(3)}) perspective(600px) rotateY(${(-Math.sin(th)*34).toFixed(1)}deg)`;c.style.zIndex=p.z>=0?100+Math.round(p.z):1+Math.round((f+1)*3);c.style.opacity=(.45+.55*(f+1)/2).toFixed(2)})}
+function osize(){ow=orb.clientWidth;oh=orb.clientHeight;OR_R=Math.min(ow*(ow<500?.38:.45),300);ocy=oh*.6;const cw=Math.round(Math.min(165,Math.max(80,ow*(ow<500?.23:.25))));oc.forEach(c=>c.style.width=cw+"px");
+ const arc=a0=>{let d="";for(let k=0;k<=48;k++){const p=pj(a0+k/48*Math.PI);d+=(k?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1)}return d};
+ [pb,pf].forEach(s=>s.setAttribute("viewBox",`0 0 ${ow} ${oh}`));pf.innerHTML=`<path d="${arc(-Math.PI/2)}"/>`;pb.innerHTML=`<path d="${arc(Math.PI/2)}"/>`;oplace()}
+function otick(t){const dt=Math.min(.05,olt?(t-olt)/1000:0);olt=t;if(!odrag){const base=RM.matches?0:.16;vel+=(base-vel)*Math.min(1,dt*1.6);ang+=vel*dt}oplace();oraf=requestAnimationFrame(otick)}
+const ostart=()=>{if(!orun){orun=true;olt=0;oraf=requestAnimationFrame(otick)}},ostop=()=>{orun=false;cancelAnimationFrame(oraf)};
+new ResizeObserver(osize).observe(orb);
+new IntersectionObserver(es=>es[0].isIntersecting?ostart():ostop()).observe(orb);
+orb.addEventListener("pointerdown",e=>{if(e.button>0)return;odrag=true;omoved=0;olx=e.clientX;vel=0;orb.classList.add("drag")});
+addEventListener("pointermove",e=>{if(!odrag)return;const dx=e.clientX-olx;olx=e.clientX;omoved+=Math.abs(dx);const da=dx*.0065;ang+=da;vel=da*60;if(!orun)oplace()});
+const oend=()=>{if(!odrag)return;odrag=false;orb.classList.remove("drag");vel=Math.max(-3,Math.min(3,vel))};
+addEventListener("pointerup",oend);addEventListener("pointercancel",oend);
+orb.addEventListener("click",e=>{const c=e.target.closest(".oc");if(!c||(e.detail&&omoved>6))return;open(OR.map(o=>({f:o[0],t:o[1],x:o[4]})),+c.dataset.orb,c)});
+
+/* 3D bookshelf: curved coverflow */
+const flow=document.getElementById("flow"),track=document.getElementById("track"),fcap=document.getElementById("fcap"),chips=document.getElementById("chips");
+track.innerHTML=B.map((b,i)=>`<button type="button" class="fb" data-fb="${i}" aria-label="${esc(b[1])}"><img src="img/${b[0]}.webp" width="1000" height="914" alt="" draggable="false"></button>`).join("");
+chips.innerHTML=B.map((b,i)=>`<button type="button" data-chip="${i}">${esc(b[1])}</button>`).join("");
+const fbs=[...track.children],NB=fbs.length;let pos=1,tgt=1,fdrag=false,fx=0,fmoved=0,fsp=200,fraf=0,fshown=-1;
+function flay(){const w=flow.clientWidth,bw=Math.min(430,w*(w<500?.74:.6)),sp2=bw*.24;fsp=Math.min(bw*.62,w*.24);track.style.height=Math.round(bw*.914)+"px";
+ fbs.forEach((el,i)=>{const d=i-pos,a=Math.abs(d),x=Math.sign(d)*(fsp*Math.min(a,1)+sp2*Math.max(a-1,0)),ry=-Math.max(-1,Math.min(1,d))*50,z=-Math.min(a,1)*200-Math.max(a-1,0)*70;
+  el.style.width=bw+"px";el.style.transform=`translateX(-50%) translateX(${x.toFixed(1)}px) translateZ(${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg)`;el.style.opacity=a>3.5?"0":"1";el.style.pointerEvents=a>3.5?"none":""});
+ const c=Math.max(0,Math.min(NB-1,Math.round(pos)));if(c!==fshown){fshown=c;fcap.querySelector("b").textContent=B[c][1];fcap.querySelector("span").textContent=B[c][2];chips.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",i===c));fbs.forEach((el,i)=>el.setAttribute("aria-label",(i===c?"Open ":"Show ")+B[i][1]))}}
+function fstep(){const d=tgt-pos;if(RM.matches||Math.abs(d)<.002){pos=tgt;flay();fraf=0;return}pos+=d*.16;flay();fraf=requestAnimationFrame(fstep)}
+function go(i){tgt=Math.max(0,Math.min(NB-1,i));if(!fraf)fraf=requestAnimationFrame(fstep)}
+new ResizeObserver(flay).observe(flow);
+flow.addEventListener("pointerdown",e=>{if(e.button>0)return;fdrag=true;fx=e.clientX;fmoved=0;cancelAnimationFrame(fraf);fraf=0;flow.classList.add("drag")});
+addEventListener("pointermove",e=>{if(!fdrag)return;const dx=e.clientX-fx;fx=e.clientX;fmoved+=Math.abs(dx);pos=Math.max(-.4,Math.min(NB-.6,pos-dx/fsp));flay()});
+const fend=()=>{if(!fdrag)return;fdrag=false;flow.classList.remove("drag");go(Math.round(pos))};
+addEventListener("pointerup",fend);addEventListener("pointercancel",fend);
+track.addEventListener("click",e=>{const b=e.target.closest(".fb");if(!b||(e.detail&&fmoved>6))return;const i=+b.dataset.fb;if(i===Math.round(pos))open(B.map(x=>({f:x[0],t:x[1],x:"webp"})),i,b);else go(i)});
+chips.addEventListener("click",e=>{const b=e.target.closest("[data-chip]");if(b)go(+b.dataset.chip)});
+document.getElementById("fprev").onclick=()=>go(Math.round(tgt)-1);
+document.getElementById("fnext").onclick=()=>go(Math.round(tgt)+1);
+flow.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(Math.round(tgt)+(e.key==="ArrowRight"?1:-1))}});
+
+/* cards tilt toward the pointer */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!RM.matches){
+ let tc=null;const reset=()=>{if(tc){tc.classList.remove("on");tc.style.removeProperty("--rx");tc.style.removeProperty("--ry")}tc=null};
+ document.addEventListener("pointermove",e=>{const el=e.target.closest(".tilt");if(el!==tc)reset();if(!el)return;tc=el;const r=el.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;
+  el.style.setProperty("--rx",(-ny*10).toFixed(2)+"deg");el.style.setProperty("--ry",(nx*12).toFixed(2)+"deg");el.style.setProperty("--gx",((nx+.5)*100).toFixed(1)+"%");el.style.setProperty("--gy",((ny+.5)*100).toFixed(1)+"%");el.classList.add("on")},{passive:true});
+ document.documentElement.addEventListener("pointerleave",reset);
+}
 }
 </script>
