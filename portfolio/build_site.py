@@ -1,19 +1,32 @@
-"""Build the public website in docs/ from the Claude artifact page in portfolio/.
+"""Build the public website from the Claude artifact page in portfolio/.
 
 portfolio/index.html is the artifact source (a page fragment; claude.ai wraps it).
-GitHub Pages needs a full HTML document, so this script wraps the fragment,
-adds link-preview tags, and copies the images. Run it after every change:
+A normal web host needs a full HTML document, so this script wraps the fragment,
+adds link-preview tags and a favicon, and copies the images.
 
+    # docs/ for GitHub Pages on this repository (images in docs/img/)
     python3 portfolio/build_site.py
+
+    # a flat folder (all files side by side) for upload through GitHub's web page
+    python3 portfolio/build_site.py --site https://NAME.github.io/ --out DIR --flat
 """
-import pathlib, shutil
+import argparse, pathlib, shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "portfolio"
-OUT = ROOT / "docs"
-SITE = "https://rohit7007102721-gif.github.io/ROHIT/"
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--site", default="https://rohit7007102721-gif.github.io/ROHIT/")
+ap.add_argument("--out", default=str(ROOT / "docs"))
+ap.add_argument("--flat", action="store_true", help="put images next to index.html instead of in img/")
+a = ap.parse_args()
+SITE, OUT = a.site.rstrip("/") + "/", pathlib.Path(a.out)
+IMG = OUT if a.flat else OUT / "img"
+pre = "" if a.flat else "img/"
 
 page = (SRC / "index.html").read_text(encoding="utf-8")
+if a.flat:
+    page = page.replace("img/", "")
 split = page.index('<header class="nav">')
 head, body = page[:split].strip(), page[split:].strip()
 head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
@@ -37,7 +50,7 @@ doc = f"""<!doctype html>
 <meta property="og:url" content="{SITE}">
 <meta property="og:title" content="Prince Yadav | Graphic Designer">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{SITE}img/og.jpg">
+<meta property="og:image" content="{SITE}{pre}og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -48,10 +61,11 @@ doc = f"""<!doctype html>
 </body>
 </html>
 """
-OUT.mkdir(exist_ok=True)
+IMG.mkdir(parents=True, exist_ok=True)
 (OUT / "index.html").write_text(doc, encoding="utf-8")
 (OUT / ".nojekyll").write_text("", encoding="utf-8")
-shutil.copytree(SRC / "img", OUT / "img", dirs_exist_ok=True)
+for f in (SRC / "img").iterdir():
+    shutil.copy(f, IMG / f.name)
 if (SRC / "og.jpg").exists():  # link-preview image for WhatsApp, LinkedIn, email
-    shutil.copy(SRC / "og.jpg", OUT / "img" / "og.jpg")
-print("built", OUT / "index.html", len(doc), "bytes;", len(list((OUT / "img").iterdir())), "images")
+    shutil.copy(SRC / "og.jpg", IMG / "og.jpg")
+print("built", OUT / "index.html", "for", SITE, "-", sum(1 for _ in OUT.rglob("*") if _.is_file()), "files")
