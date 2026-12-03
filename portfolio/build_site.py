@@ -44,9 +44,9 @@ split = page.index('<header class="nav">')
 head, body = page[:split].strip(), page[split:].strip()
 head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
 
-TITLE = "Prince Yadav | Graphic Designer in Delhi, Book Covers and Ads"
+TITLE = "Prince Yadav | Graphic Designer & AI Video Editor in Delhi"
 desc = ("Prince Yadav, graphic designer and AI video editor in Mukundpur, Delhi. "
-        "Exam-prep book covers, launch campaigns, Flipkart ads, YouTube thumbnails, "
+        "Book covers, AI videos, launch campaigns, Flipkart ads, YouTube thumbnails, "
         "social media posts and branding. WhatsApp +91 95199 00905.")
 head = head.replace("<title>Prince Yadav Portfolio</title>", f"<title>{TITLE}</title>")
 head = head.replace(head[head.index('<meta name="description"'):head.index(">", head.index('<meta name="description"')) + 1],
@@ -54,12 +54,12 @@ head = head.replace(head[head.index('<meta name="description"'):head.index(">", 
 
 person = {
     "@context": "https://schema.org", "@type": "Person",
-    "name": "Prince Yadav", "jobTitle": "Graphic Designer", "url": SITE, "image": og,
+    "name": "Prince Yadav", "jobTitle": ["Graphic Designer", "AI Video Editor"], "url": SITE, "image": og,
     "email": "mailto:jiy827845@gmail.com", "telephone": "+91-95199-00905",
     "address": {"@type": "PostalAddress", "addressLocality": "Mukundpur, Delhi", "addressCountry": "IN"},
     "worksFor": {"@type": "Organization", "name": "Selection Way Publication"},
     "knowsAbout": ["Graphic design", "Book cover design", "Social media design", "YouTube thumbnails",
-                   "Branding", "AI video editing", "Adobe Photoshop", "Adobe Illustrator", "CorelDRAW"],
+                   "Branding", "AI video editing", "AI image generation", "Adobe Photoshop", "Adobe Illustrator", "CorelDRAW"],
 }
 favicon = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
            "%3Crect width='64' height='64' rx='14' fill='%230b1f20'/%3E"
@@ -80,7 +80,7 @@ doc = f"""<!doctype html>
 <link rel="icon" href="{favicon}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}">
-<meta property="og:title" content="Prince Yadav | Graphic Designer">
+<meta property="og:title" content="Prince Yadav | Graphic Designer & AI Video Editor">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{og}">
 <meta property="og:image:width" content="1200">
