@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630.0" height="810.0" viewBox="0 0 630.0 810.0">
+<rect width="630.0" height="810.0" fill="#fff"/>
+<path d="M 0 0 C 0 0 0 810 0 810 C 0 810 24 810 24 810 C 24 810 24 0 24 0 C 24 0 0 0 0 0 Z" fill="#1fa7e1" stroke="none" stroke-width="0"/>
+<path d="M 0 0 C 0 0 424 0 424 0 C 424 0 424 66 424 66 C 424 91.4058 403.4058 112 378 112 C 378 112 106 112 106 112 C 106 112 0 34 0 34 C 0 34 0 0 0 0 Z" fill="#1fa7e1" stroke="none" stroke-width="0"/>
+<path d="M 24 0 C 24 0 410 0 410 0 C 410 0 410 60 410 60 C 410 80.9874 392.9874 98 372 98 C 372 98 104 98 104 98 C 104 98 24 40 24 40 C 24 40 24 0 24 0 Z" fill="#0b2a45" stroke="none" stroke-width="0"/>
+<path d="M 410 0 C 410 0 410 12 410 12 C 410 12 630 12 630 12 C 630 12 630 0 630 0 C 630 0 410 0 410 0 Z" fill="#1fa7e1" stroke="none" stroke-width="0"/>
+<path d="M 522 12 C 522 12 542 12 542 12 C 542 12 522 40 522 40 C 522 40 502 40 502 40 C 502 40 522 12 522 12 Z" fill="#1fa7e1" stroke="none" stroke-width="0"/>
+<path d="M 552 12 C 552 12 630 12 630 12 C 630 12 630 40 630 40 C 630 40 532 40 532 40 C 532 40 552 12 552 12 Z" fill="#0b2a45" stroke="none" stroke-width="0"/>
+<path d="M 62 33 C 62 33 47.2776 41.5 47.2776 41.5 C 47.2776 41.5 47.2776 58.5 47.2776 58.5 C 47.2776 58.5 62 67 62 67 C 62 67 76.7224 58.5 76.7224 58.5 C 76.7224 58.5 76.7224 41.5 76.7224 41.5 C 76.7224 41.5 62 33 62 33 Z" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M 62 50 C 62 50 47.2776 41.5 47.2776 41.5" fill="none" stroke="#0b2a45" stroke-width="2.2"/>
+<path d="M 62 50 C 62 50 76.7224 41.5 76.7224 41.5" fill="none" stroke="#0b2a45" stroke-width="2.2"/>
+<path d="M 62 50 C 62 50 62 67 62 67" fill="none" stroke="#0b2a45" stroke-width="2.2"/>
+<path d="M 0 588 C 0 588 38 588 38 588 C 52.3598 588 64 599.6402 64 614 C 64 614 64 738 64 738 C 64 752.3598 52.3598 764 38 764 C 38 764 0 764 0 764 C 0 764 0 588 0 588 Z" fill="#0b2a45" stroke="none" stroke-width="0"/>
+<path d="M 53 614 C 53 607.9247 57.9247 603 64 603 C 70.0753 603 75 607.9247 75 614 C 75 620.0753 70.0753 625 64 625 C 57.9247 625 53 620.0753 53 614 Z" fill="#1fa7e1" stroke="#ffffff" stroke-width="2"/>
+<path d="M 53 648 C 53 641.9247 57.9247 637 64 637 C 70.0753 637 75 641.9247 75 648 C 75 654.0753 70.0753 659 64 659 C 57.9247 659 53 654.0753 53 648 Z" fill="#1fa7e1" stroke="#ffffff" stroke-width="2"/>
+<path d="M 53 682 C 53 675.9247 57.9247 671 64 671 C 70.0753 671 75 675.9247 75 682 C 75 688.0753 70.0753 693 64 693 C 57.9247 693 53 688.0753 53 682 Z" fill="#1fa7e1" stroke="#ffffff" stroke-width="2"/>
+<path d="M 53 716 C 53 709.9247 57.9247 705 64 705 C 70.0753 705 75 709.9247 75 716 C 75 722.0753 70.0753 727 64 727 C 57.9247 727 53 722.0753 53 716 Z" fill="#1fa7e1" stroke="#ffffff" stroke-width="2"/>
+<path d="M 62.1 608 C 61.2163 608 60.5 608.7163 60.5 609.6 C 60.5 609.6 60.5 618.4 60.5 618.4 C 60.5 619.2837 61.2163 620 62.1 620 C 62.1 620 65.9 620 65.9 620 C 66.7837 620 67.5 619.2837 67.5 618.4 C 67.5 618.4 67.5 609.6 67.5 609.6 C 67.5 608.7163 66.7837 608 65.9 608 C 65.9 608 62.1 608 62.1 608 Z" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M 61.8 609.8 C 61.8 609.8 61.8 616.8 61.8 616.8 C 61.8 616.8 66.2 616.8 66.2 616.8 C 66.2 616.8 66.2 609.8 66.2 609.8 C 66.2 609.8 61.8 609.8 61.8 609.8 Z" fill="#1fa7e1" stroke="none" stroke-width="0"/>
+<path d="M 58 643.8 C 58 643.8 58 652.2 58 652.2 C 58 652.2 70 652.2 70 652.2 C 70 652.2 70 643.8 70 643.8 C 70 643.8 58 643.8 58 643.8 Z" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M 58.6 644.4 C 58.6 644.4 64 648.6 64 648.6 C 64 648.6 69.4 644.4 69.4 644.4" fill="none" stroke="#1fa7e1" stroke-width="1"/>
+<path d="M 58.4 682 C 58.4 678.9071 60.9071 676.4 64 676.4 C 67.0929 676.4 69.6 678.9071 69.6 682 C 69.6 685.0929 67.0929 687.6 64 687.6 C 60.9071 687.6 58.4 685.0929 58.4 682 Z" fill="none" stroke="#ffffff" stroke-width="1.1"/>
+<path d="M 61.6 682 C 61.6 678.9071 62.6745 676.4 64 676.4 C 65.3255 676.4 66.4 678.9071 66.4 682 C 66.4 685.0929 65.3255 687.6 64 687.6 C 62.6745 687.6 61.6 685.0929 61.6 682 Z" fill="none" stroke="#ffffff" stroke-width="0.9"/>
+<path d="M 58.4 682 C 58.4 682 69.6 682 69.6 682" fill="none" stroke="#ffffff" stroke-width="0.9"/>
+<path d="M 60.6 714.8 C 60.6 714.8 67.4 714.8 67.4 714.8 C 67.4 714.8 64 722.2 64 722.2 C 64 722.2 60.6 714.8 60.6 714.8 Z" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M 60 713.4 C 60 711.1908 61.7908 709.4 64 709.4 C 66.2092 709.4 68 711.1908 68 713.4 C 68 715.6092 66.2092 717.4 64 717.4 C 61.7908 717.4 60 715.6092 60 713.4 Z" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M 62.5 713.4 C 62.5 712.5716 63.1716 711.9 64 711.9 C 64.8285 711.9 65.5 712.5716 65.5 713.4 C 65.5 714.2284 64.8285 714.9 64 714.9 C 63.1716 714.9 62.5 714.2284 62.5 713.4 Z" fill="#1fa7e1" stroke="none" stroke-width="0"/>
+<path d="M 0 788 C 0 788 372 788 372 788 C 372 788 352 810 352 810 C 352 810 0 810 0 810 C 0 810 0 788 0 788 Z" fill="#1fa7e1" stroke="none" stroke-width="0"/>
+<path d="M 381 788 C 381 788 399 788 399 788 C 399 788 379 810 379 810 C 379 810 361 810 361 810 C 361 810 381 788 381 788 Z" fill="#0b2a45" stroke="none" stroke-width="0"/>
+<path d="M 448 720 C 448 720 570 720 570 720" fill="none" stroke="#0b2a45" stroke-width="0.75"/>
+<foreignObject x="0" y="0" width="630.0" height="810.0"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:630.0px;height:810.0px;font-family:'Myriad Pro','Source Sans 3','Source Sans Pro',Arial,sans-serif">
+<div style="position:absolute;left:88px;top:31px;width:272px;height:41px;display:flex;flex-direction:column;justify-content:center">
+<p style="margin:0 0 0px;font-size:19px;line-height:20px;text-align:left;color:#ffffff;letter-spacing:0.02em;font-weight:700;font-style:normal;">COMPANY <span style="color:#1fa7e1">LOGO</span></p>
+<p style="margin:0 0 0px;font-size:6.5px;line-height:9px;text-align:left;color:#ffffff;letter-spacing:0.42em;font-weight:400;font-style:normal;">TAGLINE HERE</p>
+</div>
+<div style="position:absolute;left:61.2px;top:148px;width:278.8px;height:88px;display:flex;flex-direction:column;justify-content:flex-start">
+<p style="margin:0 0 0px;font-size:11px;line-height:13px;text-align:left;color:#0b2a45;letter-spacing:0.04em;font-weight:700;font-style:normal;">JOHN <span style="color:#1fa7e1">SMITH</span></p>
+<p style="margin:0 0 9px;font-size:6.5px;line-height:9px;text-align:left;color:#3a3a3a;letter-spacing:0.12em;font-weight:400;font-style:normal;">JOB POSITION</p>
+<p style="margin:0 0 0px;font-size:8.5px;line-height:12.5px;text-align:left;color:#3a3a3a;letter-spacing:0.0em;font-weight:400;font-style:normal;"><span style="color:#1fa7e1">A : </span>Your Street, City - Zip Code 000000</p>
+<p style="margin:0 0 0px;font-size:8.5px;line-height:12.5px;text-align:left;color:#3a3a3a;letter-spacing:0.0em;font-weight:400;font-style:normal;"><span style="color:#1fa7e1">W : </span>www.yourwebsitename.com</p>
+<p style="margin:0 0 0px;font-size:8.5px;line-height:12.5px;text-align:left;color:#3a3a3a;letter-spacing:0.0em;font-weight:400;font-style:normal;"><span style="color:#1fa7e1">P : </span>+91 00000 00000</p>
+</div>
+<div style="position:absolute;left:420px;top:148px;width:166.79999999999995px;height:18px;display:flex;flex-direction:column;justify-content:flex-start">
+<p style="margin:0 0 0px;font-size:10.5px;line-height:13px;text-align:right;color:#0b2a45;letter-spacing:0.04em;font-weight:400;font-style:normal;">DD / MM / YY</p>
+</div>
+<div style="position:absolute;left:61.2px;top:258px;width:525.5999999999999px;height:312px;display:flex;flex-direction:column;justify-content:flex-start">
+<p style="margin:0 0 9px;font-size:9.5px;line-height:15px;text-align:justify;color:#3a3a3a;letter-spacing:0.0em;font-weight:400;font-style:normal;">Dear Sir / Madam,</p>
+<p style="margin:0 0 9px;font-size:9.5px;line-height:15px;text-align:justify;color:#3a3a3a;letter-spacing:0.0em;font-weight:400;font-style:normal;">Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.</p>
+<p style="margin:0 0 9px;font-size:9.5px;line-height:15px;text-align:justify;color:#3a3a3a;letter-spacing:0.0em;font-weight:400;font-style:normal;">Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p>
+<p style="margin:0 0 9px;font-size:9.5px;line-height:15px;text-align:justify;color:#3a3a3a;letter-spacing:0.0em;font-weight:400;font-style:normal;">Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.</p>
+<p style="margin:0 0 9px;font-size:9.5px;line-height:15px;text-align:justify;color:#3a3a3a;letter-spacing:0.0em;font-weight:400;font-style:normal;">Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo.</p>
+</div>
+<div style="position:absolute;left:84px;top:604px;width:246px;height:20px;display:flex;flex-direction:column;justify-content:center">
+<p style="margin:0 0 0px;font-size:9px;line-height:11px;text-align:left;color:#3a3a3a;letter-spacing:0.0em;font-weight:400;font-style:normal;">+91 00000 00000</p>
+</div>
+<div style="position:absolute;left:84px;top:638px;width:246px;height:20px;display:flex;flex-direction:column;justify-content:center">
+<p style="margin:0 0 0px;font-size:9px;line-height:11px;text-align:left;color:#3a3a3a;letter-spacing:0.0em;font-weight:400;font-style:normal;">youremail@yourcompany.com</p>
+</div>
+<div style="position:absolute;left:84px;top:672px;width:246px;height:20px;display:flex;flex-direction:column;justify-content:center">
+<p style="margin:0 0 0px;font-size:9px;line-height:11px;text-align:left;color:#3a3a3a;letter-spacing:0.0em;font-weight:400;font-style:normal;">www.yourwebsitename.com</p>
+</div>
+<div style="position:absolute;left:84px;top:704px;width:246px;height:24px;display:flex;flex-direction:column;justify-content:center">
+<p style="margin:0 0 0px;font-size:9px;line-height:11px;text-align:left;color:#3a3a3a;letter-spacing:0.0em;font-weight:400;font-style:normal;">123 Your Company Street, City, State - 000000</p>
+</div>
+<div style="position:absolute;left:430px;top:690px;width:156.79999999999995px;height:28px;display:flex;flex-direction:column;justify-content:flex-end">
+<p style="margin:0 0 0px;font-size:19px;line-height:20px;text-align:center;color:#0b2a45;letter-spacing:0.0em;font-weight:400;font-style:italic;font-family:'Minion Pro',Georgia,serif;">John Smith</p>
+</div>
+<div style="position:absolute;left:430px;top:724px;width:156.79999999999995px;height:30px;display:flex;flex-direction:column;justify-content:flex-start">
+<p style="margin:0 0 0px;font-size:11.5px;line-height:13px;text-align:center;color:#0b2a45;letter-spacing:0.0em;font-weight:400;font-style:normal;">Signature</p>
+<p style="margin:0 0 0px;font-size:7.5px;line-height:10px;text-align:center;color:#1fa7e1;letter-spacing:0.16em;font-weight:400;font-style:normal;">MANAGER</p>
+</div>
+</div></foreignObject></svg>
